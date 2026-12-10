@@ -8,6 +8,7 @@ import {
   GitBranch,
   LayoutDashboard,
   Menu,
+  MessageSquareText,
   RefreshCw,
   SearchCode,
   TerminalSquare,
@@ -24,7 +25,8 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { path: '/', label: 'Overview', icon: LayoutDashboard, section: 'Platform' },
+  { path: '/', label: 'Ask Your Database', icon: MessageSquareText, section: 'Query' },
+  { path: '/overview', label: 'Overview', icon: LayoutDashboard, section: 'Platform' },
   { path: '/architecture', label: 'System Architecture', icon: GitBranch, section: 'Platform' },
   { path: '/database', label: 'Database Explorer', icon: Database, section: 'Data & Retrieval' },
   { path: '/retrieval', label: 'Retrieval Lab', icon: SearchCode, section: 'Data & Retrieval' },

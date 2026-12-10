@@ -162,6 +162,25 @@ export interface SQLRetrievalMeta {
   tables: string[];
   escalated: boolean;
   first_round_tables?: string[];
+  columns_by_table?: Record<string, string[]>;
+  join_hints?: Array<{ on: string; relationship: string; notes: string }>;
+  rules?: Array<{ id: string; category: string; text: string }>;
+  value_hints?: Array<{
+    query_term: string;
+    table: string;
+    column: string;
+    canonical_value: string;
+  }>;
+  intent_flags?: string[];
+  bridge_tables_added?: string[];
+}
+
+export interface NaturalAnswer {
+  text: string | null;
+  type: 'single_value' | 'single_row' | 'table' | 'empty' | 'error';
+  row_count: number;
+  truncated: boolean;
+  error_summary?: string;
 }
 
 export interface SQLResult {
@@ -182,6 +201,7 @@ export interface SQLResult {
 
 export interface QueryApiResponse {
   source: string;
+  answer?: NaturalAnswer;
   result: SQLResult;
 }
 

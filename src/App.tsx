@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/layout/AppLayout';
 import { useHealth } from './hooks/useHealth';
 import { Architecture } from './pages/Architecture';
+import { AskDatabase } from './pages/AskDatabase';
 import { DatabaseExplorer } from './pages/DatabaseExplorer';
 import { Documentation } from './pages/Documentation';
 import { EvaluationCenter } from './pages/EvaluationCenter';
@@ -22,7 +23,11 @@ export function App() {
         onRefreshHealth={refresh}
       >
         <Routes>
-          <Route path="/" element={<Overview />} />
+          <Route
+            path="/"
+            element={<AskDatabase health={health} apiOffline={offline} />}
+          />
+          <Route path="/overview" element={<Overview />} />
           <Route path="/architecture" element={<Architecture />} />
           <Route path="/database" element={<DatabaseExplorer />} />
           <Route path="/retrieval" element={<RetrievalLab />} />
